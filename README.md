@@ -3,10 +3,9 @@
 A full-stack task management application with a React frontend and an Express/MongoDB backend. The repository contains separate frontend and backend applications.
 
 ## Features present in the source
-
 - User registration and login.
 - JWT access-token and refresh-token authentication.
-- Password-change and password-reset flows (password-reset email requires SMTP configuration and the email helper fix noted below).
+- Password-change and password-reset flows (password-reset email requires valid SMTP configuration).
 - Create, view, edit, delete, complete, and reorder tasks.
 - Task priorities, categories, due dates, subtasks, search, sorting, filtering, and pagination in the API.
 - Dashboard task statistics and priority distribution.
@@ -235,7 +234,7 @@ All user routes require authentication.
 
 ## Known setup / verification notes
 
-- The password-reset mail helper in `backend/utils/emailService.js` currently calls `nodemailer.createTransporter()`. Nodemailer's documented API is `nodemailer.createTransport()`. Correct that call and test SMTP delivery before describing password-reset email as operational.
+- The password-reset email helper uses Nodemailer's `nodemailer.createTransport()` API. Configure valid SMTP settings in `backend/.env` and test email delivery before treating password-reset email as operational.
 - The project declares test scripts in its package files, but this source archive did not contain test-suite files. Do not claim automated tests pass until tests have been added and run.
 - Dockerfiles and a Compose file are included. The Compose backend service currently sets only `NODE_ENV` and `MONGODB_URI`; configure the remaining backend environment values securely before using the Compose setup for features that require JWT, Cloudinary, or SMTP settings. For a first local run, follow the manual setup above.
 
